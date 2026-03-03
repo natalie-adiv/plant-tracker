@@ -75,5 +75,3 @@ The project follows a clean, layered architecture to ensure scalability and main
 
 * **Machine Learning Integration**: Implementing predictive models to forecast plant health and environmental needs based on historical data.
 * **REST API Expansion**: Adding endpoints for full CRUD operations and image uploads.
-
----
