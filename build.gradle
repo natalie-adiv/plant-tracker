@@ -1,0 +1,80 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.2'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.natalieadiv'
+version = '0.0.1-SNAPSHOT'
+description = 'plant-tracker'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Starter Web
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Spring Boot Starter Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // JPA and PostgreSQL
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Updated Swagger/OpenAPI version for Spring Boot 4
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.0'
+
+    //Actuator
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // This is the core starter for testing Spring Boot applications
+    // It includes JUnit 5, AssertJ, Mockito, and Spring Test modules
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // In-memory database for JPA tests
+    testImplementation 'com.h2database:h2'
+
+    // Helps the IDE/Gradle run the tests
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Adding this explicitly to force the library into the test classpath
+    testImplementation 'org.springframework.boot:spring-boot-test-autoconfigure'
+
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+/*
+// Forcing a specific Spring version to resolve NoSuchMethodError
+configurations.configureEach {
+    resolutionStrategy.eachDependency { DependencyResolveDetails details ->
+        if (details.requested.group == 'org.springframework') {
+            details.useVersion '6.1.3'
+        }
+    }
+}
+*/
