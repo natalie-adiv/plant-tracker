@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/PlantTracker_Logo.png" width="200" alt="PlantTracker Logo">
+</p>
+
 # 🌿 Plant Tracker
 
 A professional-grade backend application designed to monitor and manage plant care schedules. This system calculates watering needs based on specific intervals and tracks historical data to ensure optimal plant health.
@@ -10,6 +14,7 @@ A professional-grade backend application designed to monitor and manage plant ca
 * **Intelligent Logic**: Automated detection of thirsty plants by calculating the threshold between the last watering date and the required interval within the Service layer.
 * **Flexible CLI**: Support for proactive data entry via command-line arguments, allowing quick updates without a GUI.
 * **Persistent Storage**: Full integration with PostgreSQL for reliable, long-term data management.
+* **Modern Java 21 Implementation**: Leveraging features like Records for immutable data carriers and Virtual Threads (Project Loom) for high-concurrency request handling.
 
 ## 🛠 Tech Stack
 
@@ -62,16 +67,26 @@ You can add a plant proactively using command-line arguments. This mode initiali
 ./gradlew bootRun --args="'Snake Plant' 'Sansevieria' 'Living Room' 14"
 ```
 
-## 🏗 Architecture
 
-The project follows a clean, layered architecture to ensure scalability and maintainability:
+## 🏗️ Architecture & Design Patterns
 
-* **Controller Layer**: Handles REST requests and interacts with the Service layer.
-* **Service Layer**: Contains core business logic, including the calculation of watering dates in Java to ensure database portability.
-* **Repository Layer**: Utilizes Spring Data JPA for abstracting database operations.
-* **Entity Layer**: Defines the JPA models representing the plant data.
+The project is built with **Clean Architecture** principles, ensuring a strict separation of concerns and high maintainability:
+
+* **Controller Layer**: RESTful endpoints with structured Request/Response DTOs.
+* **Service Layer**: Encapsulates core business logic. A key architectural decision was to handle date calculations within Java to ensure **Database Portability** and avoid vendor lock-in.
+* **Repository Layer**: Leverages **Spring Data JPA** for robust data access.
+
+
+## 🧪 Quality Assurance
+
+* **Unit Testing**: Implementation of JUnit 5 and Mockito for service layer logic.
+* **Integration Testing**: Using Testcontainers to validate PostgreSQL interactions.
+
 
 ## 🔮 Future Enhancements
 
 * **Machine Learning Integration**: Implementing predictive models to forecast plant health and environmental needs based on historical data.
 * **REST API Expansion**: Adding endpoints for full CRUD operations and image uploads.
+
+## 🎓 Academic Connection
+As part of my MSc in Machine Learning, I plan to integrate a predictive model that analyzes historical watering data and environmental factors to generate a Personalized Care Score for each plant species.
